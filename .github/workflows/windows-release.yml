@@ -24,17 +24,17 @@ jobs:
           fetch-depth: 0   # full history so `git describe` stamps the version banner
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW64
+          msystem: UCRT64
           update: true
           install: >-
-            mingw-w64-x86_64-gcc
-            mingw-w64-x86_64-cmake
-            mingw-w64-x86_64-ninja
-            mingw-w64-x86_64-pkgconf
-            mingw-w64-x86_64-sdl3
-            mingw-w64-x86_64-sdl3-image
-            mingw-w64-x86_64-sdl3-mixer
-            mingw-w64-x86_64-sdl3-ttf
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf
+            mingw-w64-ucrt-x86_64-sdl3
+            mingw-w64-ucrt-x86_64-sdl3-image
+            mingw-w64-ucrt-x86_64-sdl3-mixer
+            mingw-w64-ucrt-x86_64-sdl3-ttf
 
       - name: Build and assemble dist
         shell: msys2 {0}
@@ -46,7 +46,7 @@ jobs:
           rm -rf "$DIST"; mkdir -p "$DIST"
           cp build/zod.exe "$DIST"/
           # bundle the MinGW DLLs the exe needs (transitive closure from ldd)
-          ldd build/zod.exe | awk '/\/mingw64\/bin\// {print $3}' | sort -u \
+          ldd build/zod.exe | awk '/\/ucrt64\/bin\// {print $3}' | sort -u \
             | while read -r dll; do cp "$dll" "$DIST"/; done
           cp -r assets maps "$DIST"/
           cp map_list.txt README.md LICENSE "$DIST"/
