@@ -76,13 +76,15 @@ only in very recent Linux distros (see the Linux note below).
 **macOS (Homebrew):**
 ```sh
 brew install cmake pkg-config sdl3 sdl3_image sdl3_mixer sdl3_ttf
+# sdl3_mixer needs readline, which Homebrew keeps off the default search path
+export PKG_CONFIG_PATH="$(brew --prefix readline)/lib/pkgconfig"
 ```
 
-**Windows (MSYS2 / MinGW):**
+**Windows (MSYS2, UCRT64 shell):**
 ```sh
-pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-cmake mingw-w64-x86_64-ninja \
-  mingw-w64-x86_64-pkgconf mingw-w64-x86_64-sdl3 mingw-w64-x86_64-sdl3-image \
-  mingw-w64-x86_64-sdl3-mixer mingw-w64-x86_64-sdl3-ttf
+pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja \
+  mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-sdl3-image \
+  mingw-w64-ucrt-x86_64-sdl3-mixer mingw-w64-ucrt-x86_64-sdl3-ttf
 ```
 
 **Debian / Ubuntu / Fedora:** SDL3 itself is widely packaged now

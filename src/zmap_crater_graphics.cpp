@@ -1,4 +1,5 @@
 #include "zmap_crater_graphics.h"
+#include <stdlib.h>
 
 bool ZMapCraterGraphics::finished_init = false;
 
