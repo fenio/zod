@@ -4977,7 +4977,11 @@ void ZPlayer::SetPlaceCannonCords()
 	place_cannon_ty = map_y / 16;
 
 	ZObject *building_obj = GetObjectFromID(place_cannon_ref_id, object_list);
-	place_cannon_placable = building_obj && CannonPlacable(building_obj, place_cannon_tx, place_cannon_ty);
+
+	//building gone or captured: the server would refuse, so stop placing
+	if(!building_obj || building_obj->GetOwner() != our_team) { place_cannon = false; return; }
+
+	place_cannon_placable = CannonPlacable(building_obj, place_cannon_tx, place_cannon_ty);
 }
 
 static SDL_Surface *CreatePlaceCannonCross()
@@ -5039,7 +5043,18 @@ bool ZPlayer::DoPlaceCannon()
 	//#91: no placing cannons before the round starts
 	if(ztime.IsPaused()) { place_cannon = false; return false; }
 
-	if(!place_cannon_placable) return true;
+	//a touch tap moves and clicks within one frame, so the per-frame cords are stale
+	SetPlaceCannonCords();
+	if(!place_cannon) return true;
+
+	if(!place_cannon_placable)
+	{
+#ifdef __ANDROID__
+		//no right button on touch: a blocked tap is the way to cancel
+		place_cannon = false;
+#endif
+		return true;
+	}
 
 	place_cannon = false;
 
