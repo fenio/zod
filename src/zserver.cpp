@@ -1704,7 +1704,17 @@ void ZServer::ProcessMissileDamage(damage_missile &the_missile)
 			int dx, dy;
 			float mag;
 
-			(*obj)->GetCenterCords(tx, ty);
+			//#260: shots at a building are aimed at its near side (#208), which can be
+			//further from its centre than the blast radius - so measure from the aim point
+			unsigned char ot, oid;
+			(*obj)->GetObjectID(ot, oid);
+			if(the_missile.target_ref_id == (*obj)->GetRefID() && ot == BUILDING_OBJECT)
+			{
+				tx = the_missile.aim_x;
+				ty = the_missile.aim_y;
+			}
+			else
+				(*obj)->GetCenterCords(tx, ty);
 
 			dx = x - tx;
 			dy = y - ty;

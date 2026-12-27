@@ -40,6 +40,7 @@ public:
 	int attacker_ref_id;
 	bool attack_player_given;
 	int target_ref_id;
+	int aim_x, aim_y; //where it was aimed, before scatter; only set with a target_ref_id
 };
 
 #endif

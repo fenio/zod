@@ -2634,6 +2634,9 @@ void ZObject::ProcessAttackDamage(ZMap &tmap, bool attack_player_given)
 				attack_object->GetCenterCords(tx, ty);
 		}
 
+		new_missile.aim_x = tx;
+		new_missile.aim_y = ty;
+
 		if(can_attack_with_grenades)
 		{
 			tx += (rand() % 48) - 24;
