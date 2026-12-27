@@ -308,7 +308,8 @@ void ZPlayer::lclick_event(ZPlayer *p, char *data, int size, int dummy)
 		//see if gui absorbs it
 		if(p->place_cannon)
 		{
-
+			//the release must not also select or order units
+			p->lbutton.started_over_gui = true;
 		}
 		else if(p->GuiAbsorbLClick())
 		{
