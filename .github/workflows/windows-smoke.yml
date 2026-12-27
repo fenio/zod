@@ -37,7 +37,9 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eux
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          # MSYS2 has no git, so take the version from the runner's Git for Windows
+          VER=$('/c/Program Files/Git/bin/git.exe' describe --tags --always)
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DZOD_VERSION="$VER"
           cmake --build build --parallel 4
           # assemble a run dir matching the shipped zip layout
           DIST=run; rm -rf "$DIST"; mkdir -p "$DIST"
@@ -112,7 +114,9 @@ jobs:
         shell: msys2 {0}
         run: |
           set -eux
-          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          # MSYS2 has no git, so take the version from the runner's Git for Windows
+          VER=$('/c/Program Files/Git/bin/git.exe' describe --tags --always)
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DZOD_VERSION="$VER"
           cmake --build build --parallel 4
           # assemble a run dir matching the shipped zip layout
           DIST=run; rm -rf "$DIST"; mkdir -p "$DIST"
